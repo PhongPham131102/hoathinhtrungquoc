@@ -1,0 +1,1181 @@
+@import "tailwindcss";
+@import "nprogress/nprogress.css";
+
+:root {
+  --background: #0a0a0a;
+  --foreground: #ffffff;
+  --primary: #6366f1;
+  --primary-dark: #4f46e5;
+  --secondary: #f59e0b;
+  --accent: #ec4899;
+  --surface: #111111;
+  --surface-light: #1a1a1a;
+  --border: #262626;
+  --text-primary: #ffffff;
+  --text-secondary: #a3a3a3;
+  --text-muted: #737373;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-secondary: var(--secondary);
+  --color-accent: var(--accent);
+  --color-surface: var(--surface);
+  --color-surface-light: var(--surface-light);
+  --color-border: var(--border);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ffffff;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--background);
+  color: var(--text-primary);
+  font-family:
+    "Inter",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--surface);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--primary);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary-dark);
+}
+
+/* Episode list scrollbar */
+.episode-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.episode-scrollbar::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 3px;
+}
+
+.episode-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(99, 102, 241, 0.6);
+  border-radius: 3px;
+}
+
+.episode-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(99, 102, 241, 0.8);
+}
+
+/* Smooth animations - Only apply to specific properties to avoid performance issues */
+a,
+button {
+  transition:
+    color 0.2s ease-in-out,
+    background-color 0.2s ease-in-out,
+    border-color 0.2s ease-in-out,
+    opacity 0.2s ease-in-out;
+}
+
+/* Glass morphism effect */
+.glass {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+/* Gradient text */
+.gradient-text {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Glow effect */
+.glow {
+  box-shadow: 0 0 20px rgba(99, 102, 241, 0.3);
+}
+
+/* Neon border */
+.neon-border {
+  border: 1px solid transparent;
+  background:
+    linear-gradient(var(--surface), var(--surface)) padding-box,
+    linear-gradient(45deg, var(--primary), var(--accent)) border-box;
+}
+
+.container-custom {
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+  position: relative;
+  max-width: 1400px;
+}
+
+@media (min-width: 640px) {
+  .container-custom {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .container-custom {
+    max-width: 768px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .container-custom {
+    max-width: 1024px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .container-custom {
+    max-width: 1280px;
+  }
+}
+
+@media (min-width: 1536px) {
+  .container-custom {
+    max-width: 1400px;
+  }
+}
+
+.halim-trending-clip-path-odd {
+  border-radius: 0;
+  clip-path: polygon(
+    94.239% 100%,
+    5.761% 100%,
+    5.761% 100%,
+    4.826% 99.95%,
+    3.94% 99.803%,
+    3.113% 99.569%,
+    2.358% 99.256%,
+    1.687% 98.87%,
+    1.111% 98.421%,
+    0.643% 97.915%,
+    0.294% 97.362%,
+    0.075% 96.768%,
+    0 96.142%,
+    0 3.858%,
+    0 3.858%,
+    0.087% 3.185%,
+    0.338% 2.552%,
+    0.737% 1.968%,
+    1.269% 1.442%,
+    1.92% 0.984%,
+    2.672% 0.602%,
+    3.512% 0.306%,
+    4.423% 0.105%,
+    5.391% 0.008%,
+    6.4% 0.024%,
+    94.879% 6.625%,
+    94.879% 6.625%,
+    95.731% 6.732%,
+    96.532% 6.919%,
+    97.272% 7.178%,
+    97.942% 7.503%,
+    98.533% 7.887%,
+    99.038% 8.323%,
+    99.445% 8.805%,
+    99.747% 9.326%,
+    99.935% 9.88%,
+    100% 10.459%,
+    100% 96.142%,
+    100% 96.142%,
+    99.925% 96.768%,
+    99.706% 97.362%,
+    99.357% 97.915%,
+    98.889% 98.421%,
+    98.313% 98.87%,
+    97.642% 99.256%,
+    96.887% 99.569%,
+    96.06% 99.803%,
+    95.174% 99.95%,
+    94.239% 100%
+  );
+  position: relative;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  display: block;
+}
+
+/* Item lẻ */
+.halim-trending-clip-path-odd {
+  border-radius: 0;
+  clip-path: polygon(
+    94.239% 100%,
+    5.761% 100%,
+    5.761% 100%,
+    4.826% 99.95%,
+    3.94% 99.803%,
+    3.113% 99.569%,
+    2.358% 99.256%,
+    1.687% 98.87%,
+    1.111% 98.421%,
+    0.643% 97.915%,
+    0.294% 97.362%,
+    0.075% 96.768%,
+    0 96.142%,
+    0 3.858%,
+    0 3.858%,
+    0.087% 3.185%,
+    0.338% 2.552%,
+    0.737% 1.968%,
+    1.269% 1.442%,
+    1.92% 0.984%,
+    2.672% 0.602%,
+    3.512% 0.306%,
+    4.423% 0.105%,
+    5.391% 0.008%,
+    6.4% 0.024%,
+    94.879% 6.625%,
+    94.879% 6.625%,
+    95.731% 6.732%,
+    96.532% 6.919%,
+    97.272% 7.178%,
+    97.942% 7.503%,
+    98.533% 7.887%,
+    99.038% 8.323%,
+    99.445% 8.805%,
+    99.747% 9.326%,
+    99.935% 9.88%,
+    100% 10.459%,
+    100% 96.142%,
+    100% 96.142%,
+    99.925% 96.768%,
+    99.706% 97.362%,
+    99.357% 97.915%,
+    98.889% 98.421%,
+    98.313% 98.87%,
+    97.642% 99.256%,
+    96.887% 99.569%,
+    96.06% 99.803%,
+    95.174% 99.95%,
+    94.239% 100%
+  );
+  position: relative;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  display: block;
+}
+
+/* Item chẵn */
+.halim-trending-clip-path-even {
+  border-radius: 0;
+  clip-path: polygon(
+    5.761% 100%,
+    94.239% 100%,
+    94.239% 100%,
+    95.174% 99.95%,
+    96.06% 99.803%,
+    96.887% 99.569%,
+    97.642% 99.256%,
+    98.313% 98.87%,
+    98.889% 98.421%,
+    99.357% 97.915%,
+    99.706% 97.362%,
+    99.925% 96.768%,
+    100% 96.142%,
+    100% 3.858%,
+    100% 3.858%,
+    99.913% 3.185%,
+    99.662% 2.552%,
+    99.263% 1.968%,
+    98.731% 1.442%,
+    98.08% 0.984%,
+    97.328% 0.602%,
+    96.488% 0.306%,
+    95.577% 0.105%,
+    94.609% 0.008%,
+    93.6% 0.024%,
+    5.121% 6.625%,
+    5.121% 6.625%,
+    4.269% 6.732%,
+    3.468% 6.919%,
+    2.728% 7.178%,
+    2.058% 7.503%,
+    1.467% 7.887%,
+    0.962% 8.323%,
+    0.555% 8.805%,
+    0.253% 9.326%,
+    0.065% 9.88%,
+    0 10.459%,
+    0 96.142%,
+    0 96.142%,
+    0.075% 96.768%,
+    0.294% 97.362%,
+    0.643% 97.915%,
+    1.111% 98.421%,
+    1.687% 98.87%,
+    2.358% 99.256%,
+    3.113% 99.569%,
+    3.94% 99.803%,
+    4.826% 99.95%,
+    5.761% 100%
+  );
+  position: relative;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  display: block;
+}
+
+/* Trending Slide Styles */
+.trending-slide {
+  margin-bottom: 20px;
+}
+
+.trending-slide .sw-item {
+  position: relative;
+  transition: transform 0.3s ease;
+}
+
+.trending-slide .sw-item:hover {
+  transform: translateY(-4px);
+}
+
+.trending-slide .sw-item .v-thumbnail {
+  background-color: transparent;
+  position: relative;
+  display: block;
+  aspect-ratio: 3 / 4;
+  overflow: visible;
+  cursor: pointer;
+}
+#movie-content h2 {
+  font-size: 18px !important;
+  margin-bottom: 15px !important;
+  color: #fff !important;
+}
+#movie-content a {
+  color: var(--primary);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+#movie-content p {
+  line-height: 1.75 !important;
+}
+h2 {
+  font-size: 18px !important;
+}
+h1 {
+  font-size: 24px !important;
+}
+p {
+  font-size: 14px !important;
+}
+.trending-slide .sw-item .v-thumbnail .mask,
+.trending-slide .sw-item .v-thumbnail .trending-image-wrapper {
+  border-radius: 0;
+  -webkit-clip-path: polygon(
+    94.239% 100%,
+    5.761% 100%,
+    5.761% 100%,
+    4.826% 99.95%,
+    3.94% 99.803%,
+    3.113% 99.569%,
+    2.358% 99.256%,
+    1.687% 98.87%,
+    1.111% 98.421%,
+    0.643% 97.915%,
+    0.294% 97.362%,
+    0.075% 96.768%,
+    0 96.142%,
+    0 3.858%,
+    0 3.858%,
+    0.087% 3.185%,
+    0.338% 2.552%,
+    0.737% 1.968%,
+    1.269% 1.442%,
+    1.92% 0.984%,
+    2.672% 0.602%,
+    3.512% 0.306%,
+    4.423% 0.105%,
+    5.391% 0.008%,
+    6.4% 0.024%,
+    94.879% 6.625%,
+    94.879% 6.625%,
+    95.731% 6.732%,
+    96.532% 6.919%,
+    97.272% 7.178%,
+    97.942% 7.503%,
+    98.533% 7.887%,
+    99.038% 8.323%,
+    99.445% 8.805%,
+    99.747% 9.326%,
+    99.935% 9.88%,
+    100% 10.459%,
+    100% 96.142%,
+    100% 96.142%,
+    99.925% 96.768%,
+    99.706% 97.362%,
+    99.357% 97.915%,
+    98.889% 98.421%,
+    98.313% 98.87%,
+    97.642% 99.256%,
+    96.887% 99.569%,
+    96.06% 99.803%,
+    95.174% 99.95%,
+    94.239% 100%
+  );
+  clip-path: polygon(
+    94.239% 100%,
+    5.761% 100%,
+    5.761% 100%,
+    4.826% 99.95%,
+    3.94% 99.803%,
+    3.113% 99.569%,
+    2.358% 99.256%,
+    1.687% 98.87%,
+    1.111% 98.421%,
+    0.643% 97.915%,
+    0.294% 97.362%,
+    0.075% 96.768%,
+    0 96.142%,
+    0 3.858%,
+    0 3.858%,
+    0.087% 3.185%,
+    0.338% 2.552%,
+    0.737% 1.968%,
+    1.269% 1.442%,
+    1.92% 0.984%,
+    2.672% 0.602%,
+    3.512% 0.306%,
+    4.423% 0.105%,
+    5.391% 0.008%,
+    6.4% 0.024%,
+    94.879% 6.625%,
+    94.879% 6.625%,
+    95.731% 6.732%,
+    96.532% 6.919%,
+    97.272% 7.178%,
+    97.942% 7.503%,
+    98.533% 7.887%,
+    99.038% 8.323%,
+    99.445% 8.805%,
+    99.747% 9.326%,
+    99.935% 9.88%,
+    100% 10.459%,
+    100% 96.142%,
+    100% 96.142%,
+    99.925% 96.768%,
+    99.706% 97.362%,
+    99.357% 97.915%,
+    98.889% 98.421%,
+    98.313% 98.87%,
+    97.642% 99.256%,
+    96.887% 99.569%,
+    96.06% 99.803%,
+    95.174% 99.95%,
+    94.239% 100%
+  );
+}
+
+.trending-slide .swiper-slide:nth-child(2n) .v-thumbnail .mask,
+.trending-slide
+  .swiper-slide:nth-child(2n)
+  .v-thumbnail
+  .trending-image-wrapper {
+  -webkit-clip-path: polygon(
+    5.761% 100%,
+    94.239% 100%,
+    94.239% 100%,
+    95.174% 99.95%,
+    96.06% 99.803%,
+    96.887% 99.569%,
+    97.642% 99.256%,
+    98.313% 98.87%,
+    98.889% 98.421%,
+    99.357% 97.915%,
+    99.706% 97.362%,
+    99.925% 96.768%,
+    100% 96.142%,
+    100% 3.858%,
+    100% 3.858%,
+    99.913% 3.185%,
+    99.662% 2.552%,
+    99.263% 1.968%,
+    98.731% 1.442%,
+    98.08% 0.984%,
+    97.328% 0.602%,
+    96.488% 0.306%,
+    95.577% 0.105%,
+    94.609% 0.008%,
+    93.6% 0.024%,
+    5.121% 6.625%,
+    5.121% 6.625%,
+    4.269% 6.732%,
+    3.468% 6.919%,
+    2.728% 7.178%,
+    2.058% 7.503%,
+    1.467% 7.887%,
+    0.962% 8.323%,
+    0.555% 8.805%,
+    0.253% 9.326%,
+    0.065% 9.88%,
+    0 10.459%,
+    0 96.142%,
+    0 96.142%,
+    0.075% 96.768%,
+    0.294% 97.362%,
+    0.643% 97.915%,
+    1.111% 98.421%,
+    1.687% 98.87%,
+    2.358% 99.256%,
+    3.113% 99.569%,
+    3.94% 99.803%,
+    4.826% 99.95%,
+    5.761% 100%
+  );
+  clip-path: polygon(
+    5.761% 100%,
+    94.239% 100%,
+    94.239% 100%,
+    95.174% 99.95%,
+    96.06% 99.803%,
+    96.887% 99.569%,
+    97.642% 99.256%,
+    98.313% 98.87%,
+    98.889% 98.421%,
+    99.357% 97.915%,
+    99.706% 97.362%,
+    99.925% 96.768%,
+    100% 96.142%,
+    100% 3.858%,
+    100% 3.858%,
+    99.913% 3.185%,
+    99.662% 2.552%,
+    99.263% 1.968%,
+    98.731% 1.442%,
+    98.08% 0.984%,
+    97.328% 0.602%,
+    96.488% 0.306%,
+    95.577% 0.105%,
+    94.609% 0.008%,
+    93.6% 0.024%,
+    5.121% 6.625%,
+    5.121% 6.625%,
+    4.269% 6.732%,
+    3.468% 6.919%,
+    2.728% 7.178%,
+    2.058% 7.503%,
+    1.467% 7.887%,
+    0.962% 8.323%,
+    0.555% 8.805%,
+    0.253% 9.326%,
+    0.065% 9.88%,
+    0 10.459%,
+    0 96.142%,
+    0 96.142%,
+    0.075% 96.768%,
+    0.294% 97.362%,
+    0.643% 97.915%,
+    1.111% 98.421%,
+    1.687% 98.87%,
+    2.358% 99.256%,
+    3.113% 99.569%,
+    3.94% 99.803%,
+    4.826% 99.95%,
+    5.761% 100%
+  );
+}
+
+.trending-slide .sw-item .v-thumbnail:hover img {
+  width: calc(100% - 8px);
+  height: calc(100% - 8px);
+  top: 4px;
+  left: 4px;
+}
+
+.trending-slide .sw-item .v-thumbnail .mask {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(255, 255, 255, 0.05);
+  transition: background-color 0.3s ease;
+  z-index: 1;
+}
+
+.trending-slide .sw-item .v-thumbnail:hover .mask {
+  background-color: rgba(99, 102, 241, 0.3);
+}
+
+/* Header Navigation Enhancements */
+[data-radix-popper-content-wrapper] {
+  z-index: 100 !important;
+}
+
+.navigation-menu-content {
+  background: linear-gradient(
+    135deg,
+    rgba(10, 10, 10, 0.98) 0%,
+    rgba(15, 15, 15, 0.98) 100%
+  );
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow:
+    0 10px 40px rgba(0, 0, 0, 0.5),
+    0 0 20px rgba(99, 102, 241, 0.1);
+}
+
+/* Submenu Animations */
+@keyframes slideInFromLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Custom animations for empty state */
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes glow {
+  0%,
+  100% {
+    box-shadow: 0 0 20px rgba(59, 130, 246, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 40px rgba(59, 130, 246, 0.6);
+  }
+}
+
+@keyframes particle-float {
+  0% {
+    transform: translateY(0px) scale(1);
+    opacity: 0.7;
+  }
+  50% {
+    transform: translateY(-20px) scale(1.2);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(0px) scale(1);
+    opacity: 0.7;
+  }
+}
+
+.animate-in {
+  animation-duration: 200ms;
+  animation-timing-function: ease-out;
+  animation-fill-mode: both;
+}
+
+/* Custom animation utilities */
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.animate-glow {
+  animation: glow 2s ease-in-out infinite;
+}
+
+.animate-particle-float {
+  animation: particle-float 2s ease-in-out infinite;
+}
+
+.fade-in {
+  animation-name: fadeIn;
+}
+
+.slide-in-from-left-2 {
+  animation-name: slideInFromLeft;
+}
+
+/* Radix Navigation Menu Viewport Positioning Fix */
+[data-radix-navigation-menu-viewport] {
+  transform-origin: top left;
+  transition:
+    width 300ms ease,
+    height 300ms ease,
+    transform 300ms ease;
+}
+
+/* Footer Column HTML Styling */
+.footer-column {
+  line-height: 1.8;
+}
+
+.footer-column h1,
+.footer-column h2,
+.footer-column h3,
+.footer-column h4,
+.footer-column h5,
+.footer-column h6 {
+  color: rgba(255, 255, 255, 0.95);
+  font-weight: 600;
+  margin-bottom: 1rem;
+  margin-top: 0;
+}
+
+.footer-column h1 {
+  font-size: 1.5rem;
+}
+.footer-column h2 {
+  font-size: 1.25rem;
+}
+.footer-column h3 {
+  font-size: 1.125rem;
+}
+.footer-column h4 {
+  font-size: 1rem;
+}
+.footer-column h5 {
+  font-size: 0.875rem;
+}
+.footer-column h6 {
+  font-size: 0.75rem;
+}
+
+.footer-column p {
+  margin-bottom: 0.75rem;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.footer-column a {
+  color: var(--primary);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.footer-column a:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+.footer-column ul,
+.footer-column ol {
+  margin: 0.5rem 0;
+  padding-left: 1.5rem;
+}
+
+.footer-column ul li,
+.footer-column ol li {
+  margin-bottom: 0.5rem;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.footer-column ul {
+  list-style-type: disc;
+}
+
+.footer-column ol {
+  list-style-type: decimal;
+}
+
+.footer-column strong,
+.footer-column b {
+  color: rgba(255, 255, 255, 0.9);
+  font-weight: 600;
+}
+
+.footer-column em,
+.footer-column i {
+  font-style: italic;
+}
+
+.footer-column img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 0.5rem;
+  margin: 0.5rem 0;
+}
+
+.footer-column blockquote {
+  border-left: 3px solid var(--primary);
+  padding-left: 1rem;
+  margin: 1rem 0;
+  font-style: italic;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.footer-column code {
+  background: rgba(255, 255, 255, 0.1);
+  padding: 0.125rem 0.375rem;
+  border-radius: 0.25rem;
+  font-family: monospace;
+  font-size: 0.875em;
+}
+
+.footer-column pre {
+  background: rgba(255, 255, 255, 0.05);
+  padding: 1rem;
+  border-radius: 0.5rem;
+  overflow-x: auto;
+  margin: 1rem 0;
+}
+
+.footer-column pre code {
+  background: none;
+  padding: 0;
+}
+
+.footer-column table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1rem 0;
+}
+
+.footer-column table th,
+.footer-column table td {
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 0.5rem;
+  text-align: left;
+}
+
+.footer-column table th {
+  background: rgba(255, 255, 255, 0.05);
+  font-weight: 600;
+}
+
+.footer-column hr {
+  border: none;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  margin: 1.5rem 0;
+}
+
+/* NProgress customization */
+#nprogress .bar {
+  background: linear-gradient(90deg, #6366f1, #8b5cf6, #ec4899) !important;
+  height: 3px !important;
+}
+
+#nprogress .peg {
+  box-shadow:
+    0 0 10px #6366f1,
+    0 0 5px #8b5cf6 !important;
+}
+
+#nprogress .spinner-icon {
+  border-top-color: #6366f1 !important;
+  border-left-color: #6366f1 !important;
+}
+
+/* Trending image wrapper để clip-path hoạt động */
+.trending-slide .sw-item .v-thumbnail .trending-image-wrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.trending-slide .sw-item .v-thumbnail .trending-image-wrapper img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* 404 Page Animations */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slide-in-top {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slide-in-bottom {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.8s ease-out forwards;
+}
+
+.animate-slide-in-top {
+  animation: slide-in-top 0.6s ease-out forwards;
+}
+
+.animate-slide-in-bottom {
+  animation: slide-in-bottom 0.6s ease-out forwards;
+}
+
+.animate-scale-in {
+  animation: scale-in 0.5s ease-out forwards;
+}
+
+/* Blog/article rich content styling */
+#blog-post-content {
+  /* container already sized by utility classes; only spacing overrides */
+  --article-font-size: 15px; /* fixed px */
+  --article-line-height: 1.95;
+}
+
+#blog-post-content h1,
+#blog-post-content h2,
+#blog-post-content h3,
+#blog-post-content h4,
+#blog-post-content h5,
+#blog-post-content h6 {
+  color: rgba(255, 255, 255, 0.98);
+  font-weight: 800;
+  line-height: 1.25;
+  margin-top: 1.25rem;
+  margin-bottom: 0.75rem;
+}
+
+#blog-post-content h1 {
+  font-size: 36px;
+}
+#blog-post-content h2 {
+  font-size: 28px;
+}
+#blog-post-content h3 {
+  font-size: 22px;
+}
+#blog-post-content h4 {
+  font-size: 20px;
+}
+#blog-post-content h5 {
+  font-size: 18px;
+}
+#blog-post-content h6 {
+  font-size: 16px;
+}
+
+#blog-post-content p {
+  color: rgba(255, 255, 255, 0.88);
+  line-height: var(--article-line-height);
+  margin: 1.1rem 0;
+  font-size: var(--article-font-size);
+}
+
+#blog-post-content small {
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+#blog-post-content a {
+  color: var(--primary);
+  text-decoration: none;
+}
+#blog-post-content a:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+#blog-post-content img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 0 !important;
+  display: block;
+  margin: 1.25rem auto;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+}
+
+#blog-post-content figure {
+  margin: 1.25rem 0;
+  text-align: center;
+}
+#blog-post-content figcaption {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.9rem;
+  margin-top: 0.5rem;
+}
+
+#blog-post-content blockquote {
+  border-left: 4px solid var(--primary);
+  background: rgba(255, 255, 255, 0.04);
+  padding: 1rem 1.25rem;
+  margin: 1.5rem 0;
+  border-radius: 0.5rem;
+  color: rgba(255, 255, 255, 0.9);
+  font-style: italic;
+}
+
+#blog-post-content ul,
+#blog-post-content ol {
+  margin: 0.9rem 0 0.9rem 1.25rem;
+  padding-left: 1rem;
+  font-size: var(--article-font-size);
+  line-height: var(--article-line-height);
+  list-style-position: outside;
+}
+#blog-post-content ul {
+  list-style-type: disc;
+}
+#blog-post-content ol {
+  list-style-type: decimal;
+}
+
+#blog-post-content li::marker {
+  color: rgba(255, 255, 255, 0.6);
+}
+#blog-post-content li {
+  margin: 0.5rem 0;
+  font-size: var(--article-font-size);
+  color: rgba(255, 255, 255, 0.88);
+  line-height: var(--article-line-height);
+}
+
+/* Force Tailwind Typography (prose) to use the same base size for lists and paragraphs */
+#blog-post-content .prose,
+#blog-post-content .prose p,
+#blog-post-content .prose ul,
+#blog-post-content .prose ol,
+#blog-post-content .prose li {
+  font-size: var(--article-font-size) !important;
+  line-height: var(--article-line-height) !important;
+}
+
+/* Ensure paragraphs inside list items inherit same rhythm */
+#blog-post-content li p {
+  font-size: inherit;
+  line-height: inherit;
+  margin: 0.35rem 0;
+}
+
+#blog-post-content hr {
+  border: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  margin: 1.5rem 0;
+}
+
+#blog-post-content table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1rem 0;
+  overflow: hidden;
+  border-radius: 0.5rem;
+}
+#blog-post-content th,
+#blog-post-content td {
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 0.6rem 0.75rem;
+  font-size: 15px;
+}
+#blog-post-content th {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+/* Responsive embeds (iframe/video) */
+#blog-post-content .embed,
+#blog-post-content iframe,
+#blog-post-content video {
+  width: 100%;
+  max-width: 100%;
+  border: 0;
+  border-radius: 0.75rem;
+  overflow: hidden;
+}
+
+/* Headings underline accent */
+#blog-post-content h2::after {
+  content: "";
+  display: block;
+  width: 72px;
+  height: 3px;
+  background: linear-gradient(90deg, var(--primary), var(--accent));
+  border-radius: 999px;
+  margin-top: 0.5rem;
+}
+
+/* Vertical rhythm and spacing helpers */
+#blog-post-content h2,
+#blog-post-content h3 {
+  margin-top: 2rem;
+}
+
+#blog-post-content > *:first-child,
+#blog-post-content .prose > *:first-child {
+  margin-top: 0 !important;
+}
+
+/* Allow content to use full container width */
+#blog-post-content p,
+#blog-post-content li {
+  max-width: unset;
+}
+
+@media (min-width: 1024px) {
+  #blog-post-content {
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+  }
+}
